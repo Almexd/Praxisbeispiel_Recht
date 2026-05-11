@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ConfigSentinel Network-Configuration Analyzer</title>
+<meta name="description" content="ConfigSentinel Webshop " />
+<link rel="icon" type="image/png" href="assets/configsentinel-bildmarke.png" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+<header>
+<div class="nav" aria-label="Hauptnavigation">
+<a class="brand" href="index.html" aria-label="Zur Startseite von ConfigSentinel">
+<span class="logo-mark" aria-hidden="true">CS</span>
+<span>ConfigSentinel</span>
+</a>
+<nav aria-label="Hauptnavigation">
+<ul>
+<li><a href="index.html" aria-current="page">Start</a></li>
+<li><a href="produkt-preise.html">Produkte & Preise</a></li>
+</ul>
+</nav>
+<a class="button" href="produkt-preise.html#preise" aria-label="Abo auf der Seite Produkte und Preise wählen">Subscription wählen</a>
+</div>
+</header>
+<main id="main">
+<section class="section hero" aria-labelledby="hero-title">
+<div>
+<h1 id="hero-title">Finde kritische Sicherheitslücken, bevor sie teuer werden.</h1>
+<p class="lead">ConfigSentinel analysiert Router-, Firewall- und Switch-Konfigurationen, erkennt Schwachstellen und erstellt eine verständliche Security Summary mit Risiken und konkreten Handlungsempfehlungen.</p>
+<div class="hero-actions" aria-label="Hauptaktionen">
+<a class="button" href="produkt-preise.html" aria-label="Produktbeschreibung und Preise ansehen">Produkt entdecken</a>
+</div>
+</div>
+<aside class="app-preview" aria-label="Beispielhafte Security Summary der Software mit Scan Ergebnis und Risikoübersicht">
+<div class="-topbar">
+<div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+<strong>Security Summary</strong>
+</div>
+<div class="terminal">
+<pre aria-label="Analyse-Ausgabe">Scan: branch-office-fw-01
+Status: completed
+
+Critical: 2 findings
+High: 5 findings
+Medium: 8 findings
+Low: 11 findings
+
+Top issue:
+- SSH management exposed to public WAN
+- Outdated TLS cipher suite enabled
+- Missing logging on deny rules
+
+Recommendation:
+Restrict management access, rotate keys,
+and apply hardened baseline template.</pre>
+</div>
+<div class="status-grid" aria-label="Risikoübersicht">
+<div class="status-card"><span>Risk Score</span><strong>78/100</strong></div>
+<div class="status-card"><span>Fix Time</span><strong>2.5 h</strong></div>
+<div class="status-card"><span>Assets</span><strong>14</strong></div>
+</div>
+</aside>
+</section>
+</main>
+<footer>
+<div class="footer-inner">
+<div>
+<a class="brand" href="index.html" aria-label="Zur Startseite von ConfigSentinel im Footer"><span class="logo-mark" aria-hidden="true">CS</span><span>ConfigSentinel</span></a>
+<p>Automatisierte Sicherheitsanalyse von Netzwerkkonfigurationen für Unternehmen jeder Größe.</p>
+</div>
+<div class="footer-links" aria-label="Rechtliche Seiten und Kontakt">
+<a href="about.html" aria-label="About us Seite öffnen">About us</a>
+<a href="barrierefreiheit.html" aria-label="Barrierefreiheitserklärung öffnen">Barrierefreiheit</a>
+<a href="lizenz.html" aria-label="Lizenzbedingungen öffnen">Lizenz</a>
+<a href="datenschutz.html" aria-label="Datenschutzerklärung öffnen">Datenschutz</a>
+<a href="impressum.html" aria-label="Impressum öffnen">Impressum</a>
+<a href="kontakt.html" aria-label="Kontaktseite öffnen">Kontakt</a>
+</div>
+</div>
+</footer>
+<script src="assets/script.js"></script>
+</body>
+</html>

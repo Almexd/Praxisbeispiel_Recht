@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checkout | ConfigSentinel</title>
+<meta name="description" content="ConfigSentinel Webshop " />
+<link rel="icon" type="image/png" href="assets/configsentinel-bildmarke.png" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+<header>
+<div class="nav" aria-label="Hauptnavigation">
+<a class="brand" href="index.html" aria-label="Zur Startseite von ConfigSentinel">
+<span class="logo-mark" aria-hidden="true">CS</span>
+<span>ConfigSentinel</span>
+</a>
+<nav aria-label="Hauptnavigation">
+<ul>
+<li><a href="index.html">Start</a></li>
+<li><a href="produkt-preise.html">Produkte & Preise</a></li>
+</ul>
+</nav>
+<a class="button" href="produkt-preise.html#preise" aria-label="Abo auf der Seite Produkte und Preise wählen">Subscription wählen</a>
+</div>
+</header>
+<main id="main">
+<section class="section" aria-labelledby="checkout-title">
+<div class="section-heading">
+<h1 id="checkout-title">Checkout</h1>
+<p>Dieses Formular wird für den Bestellprozess einer ConfigSentinel Subscription verwendet.</p>
+</div>
+<div class="split">
+<aside class="card" aria-labelledby="checkout-info-title">
+<h2 id="checkout-info-title">Bestellübersicht</h2>
+<p>Wählen Sie eine Subscription aus und geben Sie Ihre Kontakt-, Unternehmens- und Rechnungsdaten ein. Die Bestellung wird nach dem Absenden verarbeitet.</p>
+<ul>
+<li>Starter: €29 pro Monat, inkl. MwSt.</li>
+<li>Growth: €79 pro Monat, inkl. MwSt.</li>
+<li>Enterprise: €199 pro Monat, inkl. MwSt.</li>
+</ul>
+<p>Pflichtfelder sind mit einem Stern gekennzeichnet.</p>
+</aside>
+<form class="card form checkout-form" aria-labelledby="checkout-form-title" novalidate onsubmit="submitCheckoutForm(event)">
+<h2 id="checkout-form-title">Subscription bestellen</h2>
+<div>
+<label for="plan">Subscription <span aria-hidden="true">*</span></label>
+<select id="plan" name="plan" required aria-describedby="plan-help plan-error">
+<option value="">Bitte Subscription auswählen</option>
+<option value="Starter">Starter, 29 Euro pro Monat, inkl. MwSt.</option>
+<option value="Growth">Growth, 79 Euro pro Monat, inkl. MwSt.</option>
+<option value="Enterprise">Enterprise, 199 Euro pro Monat, inkl. MwSt.</option>
+</select>
+<p id="plan-help" class="field-help">Wählen Sie die gewünschte Subscription aus.</p>
+<p id="plan-error" class="field-error" aria-live="polite"></p>
+</div>
+<h3>Unternehmensdaten</h3>
+<div>
+<label for="company">Firma <span aria-hidden="true">*</span></label>
+<input id="company" name="company" autocomplete="organization" required aria-describedby="company-error" />
+<p id="company-error" class="field-error" aria-live="polite"></p>
+</div>
+<div>
+<label for="uid">UID-Nummer</label>
+<input id="uid" name="uid" autocomplete="off" aria-describedby="uid-help" />
+<p id="uid-help" class="field-help">Optional, falls vorhanden.</p>
+</div>
+<div>
+<label for="company-register">Firmenbuchnummer</label>
+<input id="company-register" name="company-register" autocomplete="off" aria-describedby="company-register-help" />
+<p id="company-register-help" class="field-help">Optional, falls vorhanden.</p>
+</div>
+<h3>Ansprechperson</h3>
+<div>
+<label for="fullname">Ansprechperson <span aria-hidden="true">*</span></label>
+<input id="fullname" name="fullname" autocomplete="name" required aria-describedby="fullname-error" />
+<p id="fullname-error" class="field-error" aria-live="polite"></p>
+</div>
+<div>
+<label for="checkout-email">E-Mail-Adresse <span aria-hidden="true">*</span></label>
+<input id="checkout-email" name="email" type="email" autocomplete="email" required aria-describedby="email-help checkout-email-error" />
+<p id="email-help" class="field-help">Die E-Mail-Adresse wird für die Bestellbestätigung verwendet.</p>
+<p id="checkout-email-error" class="field-error" aria-live="polite"></p>
+</div>
+<div>
+<label for="phone">Telefonnummer</label>
+<input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-help" />
+<p id="phone-help" class="field-help">Optional für Rückfragen zur Bestellung.</p>
+</div>
+<h3>Rechnungsadresse</h3>
+<div>
+<label for="billing-street">Straße und Hausnummer <span aria-hidden="true">*</span></label>
+<input id="billing-street" name="billing-street" autocomplete="billing street-address" required aria-describedby="billing-street-error" />
+<p id="billing-street-error" class="field-error" aria-live="polite"></p>
+</div>
+<div class="form-row">
+<div>
+<label for="billing-postal">Postleitzahl <span aria-hidden="true">*</span></label>
+<input id="billing-postal" name="billing-postal" autocomplete="billing postal-code" required aria-describedby="billing-postal-error" />
+<p id="billing-postal-error" class="field-error" aria-live="polite"></p>
+</div>
+<div>
+<label for="billing-city">Ort <span aria-hidden="true">*</span></label>
+<input id="billing-city" name="billing-city" autocomplete="billing address-level2" required aria-describedby="billing-city-error" />
+<p id="billing-city-error" class="field-error" aria-live="polite"></p>
+</div>
+</div>
+<div>
+<label for="billing-country">Land <span aria-hidden="true">*</span></label>
+<select id="billing-country" name="billing-country" autocomplete="billing country-name" required aria-describedby="billing-country-error">
+<option value="">Bitte Land auswählen</option>
+<option value="AT">Österreich</option>
+<option value="DE">Deutschland</option>
+<option value="CH">Schweiz</option>
+<option value="other">Anderes Land</option>
+</select>
+<p id="billing-country-error" class="field-error" aria-live="polite"></p>
+</div>
+<h3>Zahlungsdaten</h3>
+<fieldset>
+<legend>Zahlungsart <span aria-hidden="true">*</span></legend>
+<div class="radio-stack">
+<label><input type="radio" name="payment" value="invoice" required /> Rechnung</label>
+<label><input type="radio" name="payment" value="card" /> Kreditkarte</label>
+</div>
+<p id="payment-error" class="field-error" aria-live="polite"></p>
+</fieldset>
+<div class="card-payment-fields" aria-labelledby="card-payment-title">
+<h4 id="card-payment-title">Kreditkartendaten</h4>
+<p class="field-help">Diese Felder sind nur erforderlich, wenn Kreditkarte als Zahlungsart gewählt wird.</p>
+<div>
+<label for="cardholder">Name des Karteninhabers</label>
+<input id="cardholder" name="cardholder" autocomplete="cc-name" aria-describedby="cardholder-error" />
+<p id="cardholder-error" class="field-error" aria-live="polite"></p>
+</div>
+<div>
+<label for="card-number">Kartennummer</label>
+<input id="card-number" name="card-number" inputmode="numeric" autocomplete="cc-number" aria-describedby="card-number-error" />
+<p id="card-number-error" class="field-error" aria-live="polite"></p>
+</div>
+<div class="form-row">
+<div>
+<label for="card-expiry">Ablaufdatum</label>
+<input id="card-expiry" name="card-expiry" placeholder="MM/JJ" autocomplete="cc-exp" aria-describedby="card-expiry-error" />
+<p id="card-expiry-error" class="field-error" aria-live="polite"></p>
+</div>
+<div>
+<label for="card-cvc">Sicherheitscode</label>
+<input id="card-cvc" name="card-cvc" inputmode="numeric" autocomplete="cc-csc" aria-describedby="card-cvc-error" />
+<p id="card-cvc-error" class="field-error" aria-live="polite"></p>
+</div>
+</div>
+</div>
+<div>
+<label for="order-note">Anmerkung zur Bestellung</label>
+<textarea id="order-note" name="order-note" aria-describedby="order-note-help"></textarea>
+<p id="order-note-help" class="field-help">Optional, zum Beispiel interne Bestellnummer oder Hinweise zur Rechnungslegung.</p>
+</div>
+<div class="checkbox-row">
+<input id="terms" name="terms" type="checkbox" required aria-describedby="terms-error" />
+<label for="terms">Ich akzeptiere die Lizenzbedingungen und nehme die Datenschutzhinweise zur Kenntnis. <span aria-hidden="true">*</span></label>
+</div>
+<p id="terms-error" class="field-error" aria-live="polite"></p>
+<button type="submit" aria-label="Bestellung verbindlich prüfen und absenden">Bestellung abschließen</button>
+<p id="checkout-form-message" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+</main>
+<footer>
+<div class="footer-inner">
+<div>
+<a class="brand" href="index.html" aria-label="Zur Startseite von ConfigSentinel im Footer"><span class="logo-mark" aria-hidden="true">CS</span><span>ConfigSentinel</span></a>
+<p>Automatisierte Sicherheitsanalyse von Netzwerkkonfigurationen für Unternehmen jeder Größe.</p>
+</div>
+<div class="footer-links" aria-label="Rechtliche Seiten und Kontakt">
+<a href="about.html" aria-label="About us Seite öffnen">About us</a>
+<a href="barrierefreiheit.html" aria-label="Barrierefreiheitserklärung öffnen">Barrierefreiheit</a>
+<a href="lizenz.html" aria-label="Lizenzbedingungen öffnen">Lizenz</a>
+<a href="datenschutz.html" aria-label="Datenschutzerklärung öffnen">Datenschutz</a>
+<a href="impressum.html" aria-label="Impressum öffnen">Impressum</a>
+<a href="kontakt.html" aria-label="Kontaktseite öffnen">Kontakt</a>
+</div>
+</div>
+</footer>
+<script src="assets/script.js"></script>
+</body>
+</html>
